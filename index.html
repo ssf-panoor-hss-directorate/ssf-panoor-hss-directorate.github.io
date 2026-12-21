@@ -62,7 +62,7 @@ aside .card{padding:23px 24px}aside .card+.card{margin-top:16px}.aside-heading{f
 // Do not publish the Sheet ID, private codes or students' data.
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxFvnOj3cT33sPMQq62GjRlKZfg-XqkqYw7ojOqvTomYphmk0tXZvASUHJMeA7zDaRkcw/exec";
 // Keep submission closed until the new backend deployment is confirmed.
-const PORTAL_ENABLED = false;
+const PORTAL_ENABLED = true;
 const adminURL=new URL(SCRIPT_URL);
 adminURL.searchParams.set("view","admin");
 document.getElementById("adminLink").href=adminURL.href;
