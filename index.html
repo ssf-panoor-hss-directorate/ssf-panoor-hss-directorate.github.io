@@ -57,6 +57,21 @@ footer{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid 
 [hidden]{display:none!important}
 @media(max-width:720px){.wrap{width:calc(100% - 28px)}.brand{min-height:68px}.hero-inner{padding:36px 0 58px}.hero p{font-size:15px}.layout{grid-template-columns:1fr;gap:16px}.form-header{padding:21px 19px 17px}.form-body{padding:20px 19px 23px}aside .card{padding:20px}iframe{height:1510px}}
 @media(max-width:360px){.two{grid-template-columns:1fr}}
+
+.field input{width:100%;height:48px;background:#fff;border:1px solid #cdd8cf;border-radius:9px;padding:12px 13px;font:inherit;font-size:16px;color:var(--ink);outline:none}
+.field input:focus{border-color:#31745b;box-shadow:0 0 0 3px #31745b20}
+.field input:disabled{background:#f4f6f3;color:#7a877e}
+.field input::placeholder{color:#728177}
+.field small{display:block;margin-top:5px;font-size:12px;color:var(--muted)}
+fieldset{min-width:0;border:0;margin:0;padding:0}
+.field label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}
+.access-code{border-top:1px solid var(--line);padding-top:16px}
+.consent{display:flex;align-items:start;gap:10px;margin:19px 0;font-size:13px;color:var(--muted)}
+.consent input{width:18px;height:18px;margin:3px 0 0;flex-shrink:0;accent-color:var(--green)}
+.consent a{font-weight:650;color:var(--green)}
+.submit{width:100%}.submit:disabled{background:#cdd7cf;color:#536258;cursor:not-allowed}
+.form-message{margin:10px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -66,20 +81,24 @@ footer{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid 
 <div class="layout">
 <section class="card" aria-labelledby="formTitle">
 <div class="form-header"><h2 id="formTitle">Student details</h2><p class="sub" lang="ml">ആവശ്യമായ വിവരങ്ങൾ കൃത്യമായി നൽകുക.</p></div>
-<div id="setupPreview" class="form-body">
-<p class="notice" role="status"><strong>Registration not yet open</strong><span lang="ml">Google Form ബന്ധിപ്പിച്ച ശേഷം മാത്രമേ വിവരങ്ങൾ സമർപ്പിക്കാനാകൂ.</span></p>
-<div class="preview-fields" aria-label="Registration fields preview">
-<div class="field"><span>Full name <b>*</b></span><div class="placeholder">Student’s full name</div></div>
-<div class="field"><span>School <b>*</b></span><div class="placeholder">Higher secondary school name</div></div>
-<div class="two"><div class="field"><span>Unit <b>*</b></span><div class="placeholder">SSF unit</div></div><div class="field"><span>Sector <b>*</b></span><div class="placeholder">SSF sector</div></div></div>
-<div class="field"><span>Contact number <b>*</b></span><div class="placeholder">10-digit mobile number</div></div>
+<div class="form-body">
+<p id="setupNotice" class="notice" role="status"><strong>Registration not yet open</strong><span lang="ml">Google Sheets കണക്ഷൻ പൂർത്തിയാക്കിയ ശേഷം രജിസ്ട്രേഷൻ ആരംഭിക്കും.</span></p>
+<form id="registrationForm" method="post" accept-charset="UTF-8" autocomplete="off">
+<fieldset id="registrationFields" disabled>
+<div class="preview-fields">
+<div class="field"><label for="name">Full name <b>*</b></label><input id="name" name="name" type="text" maxlength="100" placeholder="Student’s full name" required></div>
+<div class="field"><label for="school">School <b>*</b></label><input id="school" name="school" type="text" maxlength="150" placeholder="Higher secondary school name" required></div>
+<div class="two"><div class="field"><label for="unit">Unit <b>*</b></label><input id="unit" name="unit" type="text" maxlength="100" placeholder="SSF unit" required></div><div class="field"><label for="sector">Sector <b>*</b></label><input id="sector" name="sector" type="text" maxlength="100" placeholder="SSF sector" required></div></div>
+<div class="field"><label for="phone">Contact number <b>*</b></label><input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" title="Enter 10 digits without +91 or spaces" required><small>Under 18: use the agreed parent/guardian contact number.</small></div>
+<div class="field access-code"><label for="registrationCode">Registration code <b>*</b></label><input id="registrationCode" name="registrationCode" type="password" minlength="12" maxlength="32" autocomplete="off" placeholder="Code from your committee" required><small>Only for intended SSF members and their guardians.</small></div>
 </div>
-<div class="preview-consent"><span class="square" aria-hidden="true"></span><span>Permission to submit the student’s details for membership administration.</span></div>
-<button type="button" class="button disabled" disabled>Registration unavailable</button>
-</div>
-<div id="liveRegistration" hidden>
-<div class="live-controls"><span lang="ml">ഫോം കാണുന്നില്ലെങ്കിൽ മറ്റൊരു ടാബിൽ തുറക്കുക.</span><a id="openForm" target="_blank" rel="noopener noreferrer">Open registration form ↗</a></div>
-<iframe id="registrationFrame" title="SSF Membership Registration Google Form" referrerpolicy="no-referrer"></iframe>
+<div class="trap" aria-hidden="true"><label for="website">Leave blank</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<input id="requestId" type="hidden" name="requestId">
+<label class="consent"><input name="consent" type="checkbox" value="yes" required><span>I have read the <a id="privacyLink" target="_blank" rel="noopener noreferrer">privacy notice</a> and agree to membership administration use. If the student is under 18, their parent/guardian has reviewed and authorized this submission.</span></label>
+<button id="submitButton" class="button submit" type="submit" disabled>Registration unavailable</button>
+<p id="formMessage" class="form-message" role="status"></p>
+</fieldset>
+</form>
 </div>
 </section>
 <aside>
@@ -88,34 +107,49 @@ footer{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid 
 <ol class="steps">
 <li><span class="stepnum">1</span><div><strong>Enter student details</strong><span lang="ml">പേര്, സ്കൂൾ, യൂണിറ്റ്, സെക്ടർ എന്നിവ നൽകുക.</span></div></li>
 <li><span class="stepnum">2</span><div><strong>Confirm contact and consent</strong><span lang="ml">18 വയസ്സിൽ താഴെയുള്ളവർ രക്ഷിതാവിന്റെ പങ്കാളിത്തത്തോടെ മാത്രം വിവരങ്ങൾ നൽകുക.</span></div></li>
-<li><span class="stepnum">3</span><div><strong>Submit the form</strong><span lang="ml">വിജയകരമായി സമർപ്പിച്ചതായി Google Form-ൽ സന്ദേശം ലഭിക്കും.</span></div></li>
+<li><span class="stepnum">3</span><div><strong>Submit the form</strong><span lang="ml">ഡാറ്റ സുരക്ഷിതമായി രേഖപ്പെടുത്തിയ ശേഷം സ്ഥിരീകരണ സന്ദേശം ലഭിക്കും.</span></div></li>
 </ol>
 </div>
-<div class="card"><h3 class="aside-heading">Your information</h3><p class="privacy" lang="ml">വിവരങ്ങൾ SSF അംഗത്വ രേഖകൾ കൈകാര്യം ചെയ്യാൻ മാത്രമാണ്. അംഗീകൃത കമ്മിറ്റി അംഗങ്ങൾക്ക് മാത്രമായി ഡാറ്റയുടെ ആക്‌സസ് പരിമിതപ്പെടുത്തണം. പോർട്ടലിൽ അംഗങ്ങളുടെ വിവരങ്ങൾ പൊതുവായി പ്രസിദ്ധീകരിക്കില്ല.</p></div>
+<div class="card"><h3 class="aside-heading">Your information</h3><p class="privacy" lang="ml">വിവരങ്ങൾ SSF അംഗത്വ രേഖകൾ കൈകാര്യം ചെയ്യാൻ മാത്രമാണ്. അംഗീകൃത കമ്മിറ്റി അംഗങ്ങൾക്ക് മാത്രം ആക്‌സസ് നൽകണം. രക്ഷിതാവിന്റെ അനുമതിയോടെ മാത്രം 18 വയസ്സിൽ താഴെയുള്ള കുട്ടികളുടെ വിവരങ്ങൾ സമർപ്പിക്കുക.</p></div>
 </aside>
 </div>
 </main>
 <footer>© SSF Panoor HSS Directorate</footer>
 <script>
-// Replace this empty string with the PUBLISHED Google Forms responder URL.
-// Use the long https://docs.google.com/forms/d/e/.../viewform URL, not the edit URL.
-// Do not paste the private spreadsheet URL or any credentials here.
-const FORM_URL = "";
-function configureForm(value){
+
+// Configure the deployed Google Apps Script web app (ending in /exec).
+// Do not put a private Sheet URL or registration code in this public repository.
+const SCRIPT_URL = "";
+const form = document.getElementById("registrationForm");
+const submitButton = document.getElementById("submitButton");
+function initialize(){
   try{
-    if(!value)return;
-    const url=new URL(value);
-    if(url.protocol!=="https:" || url.hostname!=="docs.google.com" || !/^\/forms\/d\/(?:e\/)?[a-zA-Z0-9_-]+\/viewform\/?$/.test(url.pathname))return;
-    url.search="";url.hash="";
-    const direct=url.href;
-    url.searchParams.set("embedded","true");
-    document.getElementById("openForm").href=direct;
-    document.getElementById("registrationFrame").src=url.href;
-    document.getElementById("setupPreview").hidden=true;
-    document.getElementById("liveRegistration").hidden=false;
-  }catch(e){/* Leave the registration visibly closed when configuration is invalid. */}
+    if(!SCRIPT_URL) return;
+    const url=new URL(SCRIPT_URL);
+    if(url.protocol!=="https:" || url.hostname!=="script.google.com" ||
+       !/^\/macros\/s\/[A-Za-z0-9_-]+\/exec\/?$/.test(url.pathname) || url.search || url.hash) return;
+    form.action=url.href;
+    document.getElementById("privacyLink").href=url.href;
+    document.getElementById("setupNotice").hidden=true;
+    document.getElementById("registrationFields").disabled=false;
+    submitButton.disabled=false;
+    submitButton.textContent="Submit registration";
+    if(!document.getElementById("requestId").value){
+      const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);
+      document.getElementById("requestId").value=Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+    }
+  }catch(error){
+    document.getElementById("setupNotice").hidden=false;
+    document.getElementById("registrationFields").disabled=true;
+  }
 }
-configureForm(FORM_URL);
+form.addEventListener("submit",()=>{
+  submitButton.disabled=true;
+  submitButton.textContent="Submitting…";
+  document.getElementById("formMessage").textContent="Please wait for confirmation.";
+});
+window.addEventListener("pageshow",()=>{initialize();document.getElementById("formMessage").textContent="";});
+initialize();
 </script>
 </body>
 </html>
