@@ -1,4 +1,12 @@
 {
-  "schools": [],
+  "schools": [
+    "PRMHSS PANOOR",
+    "PKMHSS KADAVATHUR",
+    "PRMHSS KOLAVALLUR",
+    "RGMHSS MOKERI",
+    "CHOTHAVUR HSS",
+    "ZAHRA HSS",
+    "OTHER SCHOOL"
+  ],
   "sectors": []
 }
