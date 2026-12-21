@@ -8,5 +8,122 @@
     "ZAHRA HSS",
     "OTHER SCHOOL"
   ],
-  "sectors": []
+  "sectors": [
+    {
+      "name": "PARAD",
+      "units": [
+        "KALLIDUKKE",
+        "PUTHOOR",
+        "KUNDUMKARA",
+        "EAST PARAD",
+        "CHERUPARAMB",
+        "PARAD TOWN",
+        "CHERUPPARAMB KALLIL",
+        "MAKKALPALLI",
+        "KANNAMKOD",
+        "VADAKKE POYILOOR",
+        "KUNNOTH PARAMB",
+        "KELOTH PALLI"
+      ]
+    },
+    {
+      "name": "CHENDAYAD",
+      "units": [
+        "NAMATH PALLI",
+        "VARAPRA",
+        "MAVILERI",
+        "NADAMMAL",
+        "KALLARAKKAL",
+        "VALLYAYI",
+        "CHENDAYAD",
+        "AKKANISSERY"
+      ]
+    },
+    {
+      "name": "POOKKOM",
+      "units": [
+        "ELANGODE",
+        "KANNAMVELLI",
+        "CENTRAL ELANGODE",
+        "KARAPOYIL",
+        "CHERMOL",
+        "POOKKOM",
+        "POOKKOM TOWN",
+        "VALIYANDIPEEDIKA"
+      ]
+    },
+    {
+      "name": "PANOOR EAST",
+      "units": [
+        "CHERUVATTH",
+        "KOOTERI",
+        "THIRUVAL",
+        "CHEMBILAKKOTH",
+        "KAIVELIKKAL",
+        "CHANDROTH",
+        "SEETHI PALLI"
+      ]
+    },
+    {
+      "name": "PANOOR",
+      "units": [
+        "THEKKE PANOOR",
+        "VADAKKE PANOOR",
+        "PANOOR TOWN",
+        "NOOR MASJID",
+        "PALAKKOOL",
+        "VALLANGAD",
+        "VAYDYARPEEDIKA",
+        "YASEEN PALLI"
+      ]
+    },
+    {
+      "name": "MOKERI",
+      "units": [
+        "MAKOOLPEEDIKA",
+        "KOORARA",
+        "KADEPRAM",
+        "MOKERI",
+        "MUTHARIPEEDIKA",
+        "THWAHA PALLI",
+        "PATHIPPALAM",
+        "WEST KOORARA",
+        "THANGAL PEEDIKA",
+        "IKV",
+        "KUNNOTH MUKK"
+      ]
+    },
+    {
+      "name": "KALLIKKANDI",
+      "units": [
+        "POYILOOR",
+        "THRIPPANGOTTUR",
+        "QUADISIYYA",
+        "THUVVAKUNNU",
+        "SUNNICENTRE",
+        "VILAKKOTTOOR",
+        "PAREMMAL",
+        "CHELAKKAD",
+        "CHETTAKKANDI",
+        "KALLIKANDY",
+        "MEPPAD"
+      ]
+    },
+    {
+      "name": "CHEMPAD",
+      "units": [
+        "ARAYAKOOL",
+        "PANNYANNOOR",
+        "SOUTH PANNYANNUR",
+        "EROOL",
+        "KURASHIKKARA",
+        "MELE CHAMPAD",
+        "PONNYAM PALAM",
+        "MANEKKARA",
+        "THAZHE CHAMBAD",
+        "RAHMANIYA",
+        "THARA PALLI"
+      ]
+    }
+  ]
 }
