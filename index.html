@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>Membership Registration | SSF Panoor HSS Directorate</title>
+<style>
+:root{--green:#143f36;--deep:#0e3029;--accent:#d9ae58;--canvas:#f4f6f3;--ink:#182b25;--muted:#5d6d63;--line:#dbe3dc;--white:#fff}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--canvas);line-height:1.55}
+a{color:inherit} .wrap{width:min(1060px,calc(100% - 40px));margin:auto}
+header{background:var(--deep);color:#fff;border-bottom:1px solid #ffffff1a}
+.brand{display:flex;align-items:center;gap:14px;min-height:78px}
+.mark{font-size:22px;font-weight:850;letter-spacing:-1.7px;border:1px solid #ffffff50;border-radius:12px;padding:6px 10px;color:#fff}
+.brand strong{display:block;font-size:15px;letter-spacing:.015em}
+.brand small{display:block;color:#c0d5cb;font-size:12px;margin-top:1px}
+.hero{background:linear-gradient(115deg,var(--green),#194d3e);color:#fff;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;right:-95px;top:-105px;width:420px;height:420px;border:1px solid #ffffff18;border-radius:50%;box-shadow:0 0 0 40px #ffffff09,0 0 0 80px #ffffff06;pointer-events:none}
+.hero-inner{padding:54px 0 75px;position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:8px;color:#f1cf83;font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.eyebrow:before{content:"";background:var(--accent);height:2px;width:24px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.12;letter-spacing:-.04em;margin:15px 0 12px;max-width:720px}
+.hero p{color:#dce9df;font-size:16px;margin:0;max-width:630px}
+main{position:relative;margin-top:-28px;padding-bottom:40px;z-index:2}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:22px;align-items:start}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #142d2210;overflow:hidden}
+.form-header{padding:25px 28px 20px;border-bottom:1px solid var(--line)}
+h2{font-size:22px;margin:0 0 4px;letter-spacing:-.025em} .sub{font-size:14px;color:var(--muted);margin:0}
+.form-body{padding:25px 28px 28px}
+.notice{background:#f8f2df;border:1px solid #ebd8a7;border-radius:10px;padding:12px 14px;font-size:13px;color:#58451d;margin:0 0 22px}
+.notice strong{display:block;color:#4a3818}
+.preview-fields{display:grid;gap:16px}
+.field span{display:block;font-size:13px;font-weight:650;margin:0 0 6px}
+.field b{font-weight:500;color:#94542d}
+.placeholder{display:block;background:#f4f6f3;border:1px solid #d9e0db;border-radius:8px;color:#728177;padding:12px 13px;font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.preview-consent{margin:19px 0;display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted)}
+.square{width:18px;height:18px;border:1px solid #acb7af;border-radius:4px;flex-shrink:0;background:#f1f4f1}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--green);color:white;border:0;padding:13px 18px;border-radius:9px;font-size:15px;font-weight:700;text-decoration:none;min-height:48px;cursor:pointer}
+.button:hover,.button:focus-visible{background:#205844;outline-offset:3px}
+.button:focus-visible{outline:3px solid #b38839}
+.disabled{background:#cdd7cf;color:#536258;cursor:not-allowed;width:100%;box-shadow:none}
+.disabled:hover{background:#cdd7cf}
+aside .card{padding:23px 24px}
+aside .card+ .card{margin-top:16px}
+.aside-heading{font-size:16px;margin:0 0 13px;letter-spacing:-.01em}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.steps li{display:flex;gap:11px;font-size:13px;color:var(--muted);align-items:flex-start}
+.steps strong{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.stepnum{background:#e5efe8;color:var(--green);border-radius:50%;width:28px;height:28px;font-size:13px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.privacy{border-left:3px solid var(--accent);padding:0 0 0 13px;font-size:13px;color:var(--muted);margin:0}
+.live-controls{padding:14px 20px;background:#edf4ee;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;font-size:13px;color:var(--muted)}
+.live-controls a{font-weight:700;color:var(--green)}
+iframe{display:block;width:100%;height:1320px;border:0;background:#f9faf8}
+footer{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding:22px 12px}
+[hidden]{display:none!important}
+@media(max-width:720px){.wrap{width:calc(100% - 28px)}.brand{min-height:68px}.hero-inner{padding:36px 0 58px}.hero p{font-size:15px}.layout{grid-template-columns:1fr;gap:16px}.form-header{padding:21px 19px 17px}.form-body{padding:20px 19px 23px}aside .card{padding:20px}iframe{height:1510px}}
+@media(max-width:360px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap brand"><div class="mark" aria-hidden="true">SSF</div><div><strong>SSF Panoor HSS Directorate</strong><small>Panoor Division · Higher Secondary Department</small></div></div></header>
+<section class="hero"><div class="wrap hero-inner"><div class="eyebrow">Membership portal</div><h1>Membership Registration</h1><p lang="ml">പാനൂർ ഡിവിഷനിലെ ഹയർ സെക്കൻഡറി വിഭാഗം SSF അംഗങ്ങളുടെ വിവരങ്ങൾ രജിസ്റ്റർ ചെയ്യുക.</p></div></section>
+<main class="wrap">
+<div class="layout">
+<section class="card" aria-labelledby="formTitle">
+<div class="form-header"><h2 id="formTitle">Student details</h2><p class="sub" lang="ml">ആവശ്യമായ വിവരങ്ങൾ കൃത്യമായി നൽകുക.</p></div>
+<div id="setupPreview" class="form-body">
+<p class="notice" role="status"><strong>Registration not yet open</strong><span lang="ml">Google Form ബന്ധിപ്പിച്ച ശേഷം മാത്രമേ വിവരങ്ങൾ സമർപ്പിക്കാനാകൂ.</span></p>
+<div class="preview-fields" aria-label="Registration fields preview">
+<div class="field"><span>Full name <b>*</b></span><div class="placeholder">Student’s full name</div></div>
+<div class="field"><span>School <b>*</b></span><div class="placeholder">Higher secondary school name</div></div>
+<div class="two"><div class="field"><span>Unit <b>*</b></span><div class="placeholder">SSF unit</div></div><div class="field"><span>Sector <b>*</b></span><div class="placeholder">SSF sector</div></div></div>
+<div class="field"><span>Contact number <b>*</b></span><div class="placeholder">10-digit mobile number</div></div>
+</div>
+<div class="preview-consent"><span class="square" aria-hidden="true"></span><span>Permission to submit the student’s details for membership administration.</span></div>
+<button type="button" class="button disabled" disabled>Registration unavailable</button>
+</div>
+<div id="liveRegistration" hidden>
+<div class="live-controls"><span lang="ml">ഫോം കാണുന്നില്ലെങ്കിൽ മറ്റൊരു ടാബിൽ തുറക്കുക.</span><a id="openForm" target="_blank" rel="noopener noreferrer">Open registration form ↗</a></div>
+<iframe id="registrationFrame" title="SSF Membership Registration Google Form" referrerpolicy="no-referrer"></iframe>
+</div>
+</section>
+<aside>
+<div class="card">
+<h3 class="aside-heading">How to register</h3>
+<ol class="steps">
+<li><span class="stepnum">1</span><div><strong>Enter student details</strong><span lang="ml">പേര്, സ്കൂൾ, യൂണിറ്റ്, സെക്ടർ എന്നിവ നൽകുക.</span></div></li>
+<li><span class="stepnum">2</span><div><strong>Confirm contact and consent</strong><span lang="ml">18 വയസ്സിൽ താഴെയുള്ളവർ രക്ഷിതാവിന്റെ പങ്കാളിത്തത്തോടെ മാത്രം വിവരങ്ങൾ നൽകുക.</span></div></li>
+<li><span class="stepnum">3</span><div><strong>Submit the form</strong><span lang="ml">വിജയകരമായി സമർപ്പിച്ചതായി Google Form-ൽ സന്ദേശം ലഭിക്കും.</span></div></li>
+</ol>
+</div>
+<div class="card"><h3 class="aside-heading">Your information</h3><p class="privacy" lang="ml">വിവരങ്ങൾ SSF അംഗത്വ രേഖകൾ കൈകാര്യം ചെയ്യാൻ മാത്രമാണ്. അംഗീകൃത കമ്മിറ്റി അംഗങ്ങൾക്ക് മാത്രമായി ഡാറ്റയുടെ ആക്‌സസ് പരിമിതപ്പെടുത്തണം. പോർട്ടലിൽ അംഗങ്ങളുടെ വിവരങ്ങൾ പൊതുവായി പ്രസിദ്ധീകരിക്കില്ല.</p></div>
+</aside>
+</div>
+</main>
+<footer>© SSF Panoor HSS Directorate</footer>
+<script>
+// Replace this empty string with the PUBLISHED Google Forms responder URL.
+// Use the long https://docs.google.com/forms/d/e/.../viewform URL, not the edit URL.
+// Do not paste the private spreadsheet URL or any credentials here.
+const FORM_URL = "";
+function configureForm(value){
+  try{
+    if(!value)return;
+    const url=new URL(value);
+    if(url.protocol!=="https:" || url.hostname!=="docs.google.com" || !/^\/forms\/d\/(?:e\/)?[a-zA-Z0-9_-]+\/viewform\/?$/.test(url.pathname))return;
+    url.search="";url.hash="";
+    const direct=url.href;
+    url.searchParams.set("embedded","true");
+    document.getElementById("openForm").href=direct;
+    document.getElementById("registrationFrame").src=url.href;
+    document.getElementById("setupPreview").hidden=true;
+    document.getElementById("liveRegistration").hidden=false;
+  }catch(e){/* Leave the registration visibly closed when configuration is invalid. */}
+}
+configureForm(FORM_URL);
+</script>
+</body>
+</html>
